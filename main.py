@@ -1,7 +1,10 @@
+import time
+import os
+
 from PIL import ImageGrab
 from pynput import keyboard
 from pynput.mouse import Button, Controller
-import time
+
 
 mouse = Controller()
 
@@ -31,6 +34,7 @@ def on_press(key):
 
 def main():
     global count, running, stop
+    os.mkdir("result")
 
     listener = keyboard.Listener(on_press=on_press)
     listener.start()
@@ -38,7 +42,6 @@ def main():
     while True:
         if running:
             mouse.click(Button.left, 1)
-
             screenshot = ImageGrab.grab()
             screenshot.save(f"result/{count}_screenshot.png")
 
